@@ -1,0 +1,12 @@
+{
+  "campaign_key": "dtl-26-026-black-friday-sale-original",
+  "mailchimp_campaign_id": "1ed0a17b91",
+  "campaign_name": "DTL-26-026 Black Friday Sale",
+  "test_name": "Black Friday Sale - DTL - Original",
+  "subject": "🎟️ $69.99 Pass + Buddy Ticket + Arcade Card",
+  "preview_text": "Black Friday pricing is live at Daytona Lagoon!",
+  "from_name": "Daytona Lagoon",
+  "from_email": "lagoonclub@updates.daytonalagoon.com",
+  "to_name": "*|FNAME|* *|LNAME|*",
+  "audience": "DTL"
+}

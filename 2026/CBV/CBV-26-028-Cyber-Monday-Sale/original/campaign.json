@@ -1,0 +1,12 @@
+{
+  "campaign_key": "cbv-26-028-cyber-monday-sale-original",
+  "campaign_name": "CBV-26-028 Cyber Monday Sale",
+  "test_name": "Cyber Monday Sale - CBV - Original",
+  "subject": "🤩 Black Friday Deal Extended for Cyber Monday",
+  "preview_text": "Your 2027 Season Pass is $89.99, plus a complimentary Bring a Friend Ticket and 2 Fast Passes.",
+  "from_name": "Cowabunga Vegas",
+  "from_email": "donotreply@cowabungavegas.com",
+  "to_name": "*|FNAME|* *|LNAME|*",
+  "audience": "CBV",
+  "mailchimp_campaign_id": "acc97b1a86"
+}

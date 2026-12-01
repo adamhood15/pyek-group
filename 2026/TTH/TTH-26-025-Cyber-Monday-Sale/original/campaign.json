@@ -1,0 +1,13 @@
+{
+  "campaign_key": "tth-26-025-cyber-monday-sale-original",
+  "campaign_name": "TTH-26-025 Cyber Monday Sale",
+  "test_name": "Cyber Monday Sale - TTH - Original",
+  "subject": "🤩 Black Friday Deal Extended for Cyber Monday",
+  "preview_text": "Your 2027 Season Pass is $64.99, plus a complimentary Bring a Friend Ticket.",
+  "from_name": "Typhoon Texas Houston",
+  "from_email": "doublet@typhoontexas.com",
+  "to_name": "*|FNAME|* *|LNAME|*",
+  "audience": "TT",
+  "park": "houston",
+  "mailchimp_campaign_id": "32f3c08032"
+}

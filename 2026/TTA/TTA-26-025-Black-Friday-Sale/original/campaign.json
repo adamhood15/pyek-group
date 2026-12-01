@@ -1,0 +1,13 @@
+{
+  "campaign_key": "tta-26-025-black-friday-sale-original",
+  "campaign_name": "TTA-26-025 Black Friday Sale",
+  "test_name": "Black Friday Sale - TTA - Original",
+  "subject": "🎉 Austin, Black Friday Season Passes Are Here",
+  "preview_text": "Season Pass for $54.99 plus a friend ticket on us",
+  "from_name": "Typhoon Texas Austin",
+  "from_email": "doublet@typhoontexas.com",
+  "to_name": "*|FNAME|* *|LNAME|*",
+  "audience": "TT",
+  "park": "austin",
+  "mailchimp_campaign_id": "f73bc5943c"
+}

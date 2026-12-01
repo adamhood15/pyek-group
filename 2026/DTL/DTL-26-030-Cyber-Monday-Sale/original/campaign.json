@@ -1,0 +1,12 @@
+{
+  "campaign_key": "dtl-26-030-cyber-monday-sale-original",
+  "campaign_name": "DTL-26-030 Cyber Monday Sale",
+  "test_name": "Cyber Monday Sale - DTL - Original",
+  "subject": "🤩 Black Friday Deal Extended for Cyber Monday",
+  "preview_text": "Your 2027 Season Pass is $69.99, plus a complimentary Buddy Ticket and $10 arcade card.",
+  "from_name": "Daytona Lagoon",
+  "from_email": "lagoonclub@updates.daytonalagoon.com",
+  "to_name": "*|FNAME|* *|LNAME|*",
+  "audience": "DTL",
+  "mailchimp_campaign_id": "ddd2297d63"
+}

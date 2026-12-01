@@ -1,0 +1,12 @@
+{
+  "campaign_key": "dtl-26-026-black-friday-sale-resend",
+  "mailchimp_campaign_id": "622cf38d08",
+  "campaign_name": "DTL-26-026 Black Friday Sale Resend",
+  "test_name": "Black Friday Sale - DTL - Resend",
+  "subject": "🤑 Black Friday means more Summer fun for less.",
+  "preview_text": "Unlimited fun all 2027. Get your Season Pass now!",
+  "from_name": "Daytona Lagoon",
+  "from_email": "lagoonclub@updates.daytonalagoon.com",
+  "to_name": "*|FNAME|* *|LNAME|*",
+  "audience": "DTL"
+}

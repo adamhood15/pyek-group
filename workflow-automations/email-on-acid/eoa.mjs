@@ -3,7 +3,7 @@
 // Usage:
 //   node workflow-automations/email-on-acid/eoa.mjs auth
 //   node workflow-automations/email-on-acid/eoa.mjs clients
-//   node workflow-automations/email-on-acid/eoa.mjs test <email.html> [--clients gmail,apple,outlook,yahoo|ids] [--image-blocking] [--sandbox] [--keep]
+//   node workflow-automations/email-on-acid/eoa.mjs test <email.html> [--clients gmail,apple,outlook,yahoo|ids] [--image-blocking] [--sandbox]
 // Default clients: all Gmail, Apple, Outlook and Yahoo clients. Credentials come from the environment or a .env file (EOA_API_KEY, EOA_PASSWORD, optional EOA_CLIENTS).
 
 import { readFileSync, existsSync, mkdirSync, writeFileSync } from "node:fs";
@@ -174,12 +174,8 @@ async function cmdTest(auth, file, flags) {
   writeFileSync(join(outDir, "report.md"), lines.join("\n") + "\n");
   console.log(`\nReport and screenshots: ${outDir}`);
 
-  if (!flags.keep) {
-    await api("DELETE", `/email/tests/${id}`, auth);
-    console.log("Test deleted from Email on Acid (screenshots kept locally). Use --keep to retain it online.");
-  } else {
-    console.log(`Test kept online: ${id}`);
-  }
+  // Tests are always kept online in Email on Acid; never delete them.
+  console.log(`Test kept online: ${id}`);
   if ((info.bounced || []).length) process.exitCode = 2;
 }
 
@@ -192,7 +188,7 @@ try {
   if (cmd === "auth") await cmdAuth(auth);
   else if (cmd === "clients") await cmdClients(auth);
   else if (cmd === "test") await cmdTest(auth, arg, flags);
-  else { console.error("Commands: auth | clients | test <email.html> [--clients a,b] [--image-blocking] [--sandbox] [--keep]"); process.exit(1); }
+  else { console.error("Commands: auth | clients | test <email.html> [--clients a,b] [--image-blocking] [--sandbox]"); process.exit(1); }
 } catch (e) {
   console.error(e.message);
   process.exit(1);

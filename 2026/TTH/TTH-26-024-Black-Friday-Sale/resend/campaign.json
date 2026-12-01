@@ -1,0 +1,13 @@
+{
+  "campaign_key": "tth-26-024-black-friday-sale-resend",
+  "campaign_name": "TTH-26-024 Black Friday Sale Resend",
+  "test_name": "Black Friday Sale Resend - TTH",
+  "subject": "Our Best Price. Now with a Bonus! 🤠",
+  "preview_text": "Season Pass for $64.99 plus a bring-a-friend ticket on us!",
+  "from_name": "Typhoon Texas Houston",
+  "from_email": "doublet@typhoontexas.com",
+  "to_name": "*|FNAME|* *|LNAME|*",
+  "audience": "TT",
+  "park": "houston",
+  "mailchimp_campaign_id": "f66da9a764"
+}

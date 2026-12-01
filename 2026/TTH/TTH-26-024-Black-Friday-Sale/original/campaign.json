@@ -1,0 +1,13 @@
+{
+  "campaign_key": "tth-26-024-black-friday-sale",
+  "campaign_name": "TTH-26-024 Black Friday Sale",
+  "test_name": "Black Friday Sale - TTH",
+  "subject": "🎉 Your $64.99 Black Friday Deal Is Here!",
+  "preview_text": "Plus, get a bonus friend ticket with your 2027 Season Pass!",
+  "from_name": "Typhoon Texas Houston",
+  "from_email": "doublet@typhoontexas.com",
+  "to_name": "*|FNAME|* *|LNAME|*",
+  "audience": "TT",
+  "park": "houston",
+  "mailchimp_campaign_id": "18cbedccd9"
+}

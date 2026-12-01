@@ -1,0 +1,13 @@
+{
+  "campaign_key": "tta-26-025-black-friday-sale-last-chance",
+  "campaign_name": "TTA-26-025 Black Friday Sale Last Chance",
+  "test_name": "Black Friday Sale - TTA - Last Chance",
+  "subject": "Last Chance: Your Black Friday Season Pass Deal Ends Soon",
+  "preview_text": "Season Pass for $54.99 plus a Bring a Friend Ticket on us. Don't miss out!",
+  "from_name": "Typhoon Texas Austin",
+  "from_email": "doublet@typhoontexas.com",
+  "to_name": "*|FNAME|* *|LNAME|*",
+  "audience": "TT",
+  "park": "austin",
+  "mailchimp_campaign_id": "14a3229c83"
+}

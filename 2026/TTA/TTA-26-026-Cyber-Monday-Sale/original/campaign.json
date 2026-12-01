@@ -1,0 +1,13 @@
+{
+  "campaign_key": "tta-26-026-cyber-monday-sale-original",
+  "campaign_name": "TTA-26-026 Cyber Monday Sale",
+  "test_name": "Cyber Monday Sale - TTA - Original",
+  "subject": "🤩 Black Friday Deal Extended for Cyber Monday",
+  "preview_text": "Your 2027 Season Pass is $54.99, plus a complimentary Bring a Friend Ticket.",
+  "from_name": "Typhoon Texas Austin",
+  "from_email": "doublet@typhoontexas.com",
+  "to_name": "*|FNAME|* *|LNAME|*",
+  "audience": "TT",
+  "park": "austin",
+  "mailchimp_campaign_id": "05bffda11d"
+}

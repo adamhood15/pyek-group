@@ -1,0 +1,13 @@
+{
+  "campaign_key": "tth-26-024-black-friday-sale-last-chance",
+  "campaign_name": "TTH-26-024 Black Friday Sale Last Chance",
+  "test_name": "Black Friday Sale Last Chance - TTH",
+  "subject": "⏰ Last Chance: Your $64.99 Black Friday Deal Ends Soon!",
+  "preview_text": "Get a 2027 Season Pass plus a bonus friend ticket before it’s gone!",
+  "from_name": "Typhoon Texas Houston",
+  "from_email": "doublet@typhoontexas.com",
+  "to_name": "*|FNAME|* *|LNAME|*",
+  "audience": "TT",
+  "park": "houston",
+  "mailchimp_campaign_id": "5a54ddb839"
+}

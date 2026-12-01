@@ -1,24 +1,88 @@
 #!/usr/bin/env bash
-# Short wrapper for Email on Acid tests.
-#   ./eoa 078            test every email whose path contains "078"
-#   ./eoa path/to.html   test one file
-#   ./eoa clients|auth   list clients / check credentials
-# Extra flags pass through, e.g. ./eoa 078 --image-blocking --keep
+# Short wrapper for Email on Acid tests. It resolves an exact job code, never a loose fragment.
+#
+#   ./eoa DTL-26-026                          every email in that job (all variants)
+#   ./eoa DTL-26-026-Black-Friday-Sale        job code plus project name
+#   ./eoa DTL-26-026-Black-Friday-Sale/resend one variant of that job
+#   ./eoa path/to.html                        one file
+#   ./eoa clients|auth                        list clients / check credentials
+#
+# Lookup order: year folder (20YY, from the YY in the code) -> park folder (CBV, CBB, CBC,
+# DTL, TTA, TTH) -> entry whose name starts with the exact job code (and the project name,
+# if given). "026" can never match "0260" or a "2026" folder.
+#
+# Wrapper-only flag: --list prints the files that would be tested and exits without testing.
+# All other flags pass through, e.g. ./eoa DTL-26-026 --image-blocking
 cd "$(dirname "$0")" || exit 1
 script="workflow-automations/email-on-acid/eoa.mjs"
+usage() {
+  echo "Usage: ./eoa <BRAND-YY-###[-Project-Name][/variant]|file.html|clients|auth> [--list] [flags]"
+  echo "  e.g. ./eoa DTL-26-026   ./eoa DTL-26-026-Black-Friday-Sale/resend"
+}
 q="$1"; shift
-[ -z "$q" ] && { echo "Usage: ./eoa <name-fragment|file.html|clients|auth> [flags]"; exit 1; }
+[ -z "$q" ] && { usage; exit 1; }
 case "$q" in
   auth|clients) exec node "$script" "$q" "$@" ;;
 esac
-if [ -f "$q" ]; then files=("$q"); else
-  files=()
-  while IFS= read -r f; do files+=("$f"); done < <(find 20* -type f -name "*.html" -ipath "*$q*" 2>/dev/null | sort)
+
+# Pull out the wrapper-only --list flag; pass everything else through.
+list_only=0
+pass=()
+for a in "$@"; do
+  if [ "$a" = "--list" ]; then list_only=1; else pass+=("$a"); fi
+done
+
+files=()
+if [ -f "$q" ]; then
+  files=("$q")
+else
+  variant=""
+  case "$q" in */*) variant="${q#*/}"; q="${q%%/*}" ;; esac
+  q="${q#PYEK-}"; q="${q#pyek-}"
+  if ! [[ "$q" =~ ^([A-Za-z]{3})-([0-9]{2})-([0-9]{3})(-(.+))?$ ]]; then
+    echo "\"$q\" is not an exact job code (expected BRAND-YY-###, e.g. DTL-26-026)."
+    usage; exit 1
+  fi
+  brand="$(printf '%s' "${BASH_REMATCH[1]}" | tr '[:lower:]' '[:upper:]')"
+  yy="${BASH_REMATCH[2]}"
+  code="$brand-$yy-${BASH_REMATCH[3]}"
+  name="${BASH_REMATCH[5]}"
+  year_dir="20$yy"
+  park_dir="$year_dir/$brand"
+  [ -d "$year_dir" ] || { echo "No year folder $year_dir/"; exit 1; }
+  [ -d "$park_dir" ] || { echo "No park folder $park_dir/ (parks: $(ls "$year_dir" | tr '\n' ' '))"; exit 1; }
+
+  # Entries are either a campaign folder or a flat .html, named CODE-... or PYEK-CODE-...
+  entries=()
+  while IFS= read -r e; do entries+=("$e"); done < <(
+    find "$park_dir" -mindepth 1 -maxdepth 1 \
+      \( -iname "$code-${name}*" -o -iname "PYEK-$code-${name}*" \
+         $( [ -z "$name" ] && printf '%s' "-o -iname $code.html -o -iname PYEK-$code.html" ) \) | sort
+  )
+  [ ${#entries[@]} -eq 0 ] && { echo "No email for job code $code${name:+ / $name} in $park_dir/"; exit 1; }
+
+  for e in "${entries[@]}"; do
+    if [ -d "$e" ]; then
+      if [ -n "$variant" ]; then
+        [ -f "$e/$variant/index.html" ] && files+=("$e/$variant/index.html")
+      else
+        [ -f "$e/index.html" ] && files+=("$e/index.html")
+        for v in "$e"/*/index.html; do [ -f "$v" ] && files+=("$v"); done
+      fi
+    elif [ -z "$variant" ]; then
+      case "$e" in *.html) files+=("$e") ;; esac
+    fi
+  done
 fi
-[ ${#files[@]} -eq 0 ] && { echo "No emails match \"$q\""; exit 1; }
+[ ${#files[@]} -eq 0 ] && { echo "Matched the job but found no index.html or .html to test${variant:+ for variant \"$variant\"}."; exit 1; }
+
+echo "Matched ${#files[@]} email(s):"
+for f in "${files[@]}"; do echo "  $f"; done
+[ "$list_only" -eq 1 ] && exit 0
+
 rc=0
 for f in "${files[@]}"; do
   echo "=== $f"
-  node "$script" test "$f" "$@" || rc=$?
+  node "$script" test "$f" "${pass[@]}" || rc=$?
 done
 exit $rc

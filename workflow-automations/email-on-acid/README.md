@@ -9,15 +9,17 @@ By default every run covers all Gmail, Apple (Apple Mail and iPhone), Outlook (d
 
 Run a test (from the repo root):
 
-    ./eoa 078                        # every email whose filename contains "078"
-    ./eoa Results-Winner             # any filename fragment works
-    ./eoa 2026/CBV/some-email.html   # one exact file
+    ./eoa DTL-26-026                          # every email with that exact job code (all variants)
+    ./eoa DTL-26-026-Black-Friday-Sale        # job code plus project name
+    ./eoa DTL-26-026-Black-Friday-Sale/resend # one variant
+    ./eoa DTL-26-026 --list                   # show matches, run no tests
+    ./eoa 2026/CBV/some-email.html            # one exact file
 
-The `./eoa` wrapper finds matching HTML files under the year folders and calls `workflow-automations/email-on-acid/eoa.mjs test` for each one. Fragments can match more than one email, and each match counts as a separate test.
+The `./eoa` wrapper resolves the exact job code: year folder (`20YY`, from the YY in the code), then park folder (CBV, CBB, CBC, DTL, TTA, TTH), then entries whose name starts with that job code (and the project name, if given). Loose fragments such as `026` are rejected. It then calls `workflow-automations/email-on-acid/eoa.mjs test` for each match, and each match counts as a separate test. Job codes are not always unique (DTL-26-026 is also used by a Coke Promo file), so add the project name or run `--list` first.
 
 Other commands: `./eoa auth`, `./eoa clients`.
 
-Flags (pass after the fragment): `--clients gmail,outlook` (groups or client IDs), `--image-blocking`, `--keep` (don't delete the test online), `--sandbox` (no real tests, uses sandbox credentials).
+Flags (pass after the fragment): `--clients gmail,outlook` (groups or client IDs), `--image-blocking`, `--sandbox` (no real tests, uses sandbox credentials).
 
 Tests are named from the filename, e.g. `CBV-26-078-Costume-Contest-Results-Winner-Oct26.html` becomes "Costume Contest Results - CBV - Winner". Override with `--name "..."`.
 

@@ -1,0 +1,12 @@
+{
+  "campaign_key": "dtl-26-026-black-friday-sale-last-chance",
+  "mailchimp_campaign_id": "f04f6af584",
+  "campaign_name": "DTL-26-026 Black Friday Sale Last Chance",
+  "test_name": "Black Friday Sale - DTL - Last Chance",
+  "subject": "Black Friday Sale Ends Soon!",
+  "preview_text": "Final day for $69.99 passes plus a bonus Buddy Ticket and Arcade Credit.",
+  "from_name": "Daytona Lagoon",
+  "from_email": "lagoonclub@updates.daytonalagoon.com",
+  "to_name": "*|FNAME|* *|LNAME|*",
+  "audience": "DTL"
+}
