@@ -1,0 +1,13 @@
+{
+  "campaign_key": "TTA-26-064-payment-plans-december",
+  "campaign_name": "TTA-26-064-Payment-Plans-December",
+  "test_name": "Payment Plans December - TTA",
+  "subject": "😱 Unlimited Summer Visits for $18.75/Month?",
+  "preview_text": "Grab a Season Pass Payment Plan Before January 1st",
+  "from_name": "Typhoon Texas Austin",
+  "from_email": "doublet@typhoontexas.com",
+  "to_name": "*|FNAME|* *|LNAME|*",
+  "audience": "TT",
+  "park": "austin",
+  "mailchimp_campaign_id": "9e71e9d209"
+}

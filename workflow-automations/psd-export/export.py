@@ -73,7 +73,7 @@ def cmd_render(a):
     if a.mask_below:
         # Make everything the body color covers (below/outside the divider) transparent,
         # keeping the divider itself. Pass "BodyLayer,DividerLayer" (exact layer names).
-        body_name, div_name = (n.strip() for n in a.mask_below.split(","))
+        body_name, div_name, *keep_names = (n.strip() for n in a.mask_below.split(","))
         vp = (0, 0, img.width, img.height)
 
         def alpha_of(name):
@@ -92,6 +92,8 @@ def cmd_render(a):
             return best
         body, div = alpha_of(body_name), alpha_of(div_name)
         cover = body * (1 - div)
+        for kn in keep_names:  # optional extra layers (e.g. a banner overlapping the divider) to keep opaque
+            cover = cover * (1 - alpha_of(kn))
         arr = np.array(img).astype(float)
         arr[:, :, 3] *= 1 - cover
         img = Image.fromarray(arr.round().astype("uint8"), "RGBA")
@@ -179,7 +181,7 @@ def main():
     x = s.add_parser("render"); x.add_argument("psd"); x.add_argument("--artboard"); x.add_argument("--out", required=True)
     x.add_argument("--hide"); x.add_argument("--show-only"); x.add_argument("--hide-prefix", help='layer-name prefixes to hide, separated by "|"')
     x.add_argument("--only-top", help="keep only these direct children of the artboard visible"); x.add_argument("--crop-y", help="y0,y1 crop (full-res px)")
-    x.add_argument("--mask-below", help='"BodyLayer,DividerLayer": make body-color-covered area transparent'); x.set_defaults(f=cmd_render)
+    x.add_argument("--mask-below", help='"BodyLayer,DividerLayer[,KeepLayer...]": make body-color-covered area transparent (Keep layers stay opaque)'); x.set_defaults(f=cmd_render)
     x = s.add_parser("slice"); x.add_argument("png"); x.add_argument("--cuts", required=True)
     x.add_argument("--out-dir", required=True); x.add_argument("--prefix", required=True, choices=["hero", "image"])
     x.add_argument("--start", type=int, default=1); x.set_defaults(f=cmd_slice)

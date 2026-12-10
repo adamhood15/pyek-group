@@ -154,6 +154,18 @@ async function cmdTest(auth, file, flags) {
     await sleep(POLL_MS);
   }
 
+  await saveResults(auth, id, file, subject, info);
+}
+
+// Re-download results for a test that already exists (e.g. after a 429 rate limit). Creates no new test.
+async function cmdFetch(auth, id, file, flags) {
+  if (!id || !file) { console.error("Usage: fetch <test-id> <email.html> [--name ...]"); process.exit(1); }
+  const subject = flags.name || testName(file);
+  const info = await api("GET", `/email/tests/${id}`, auth);
+  await saveResults(auth, id, file, subject, info);
+}
+
+async function saveResults(auth, id, file, subject, info) {
   const results = await api("GET", `/email/tests/${id}/results`, auth);
   const slug = basename(file) === "index.html" ? subject.replace(/[^A-Za-z0-9]+/g, "-").replace(/^-|-$/g, "") : basename(file, ".html");
   const outDir = join(repoRoot, ".eoa-results", slug);
@@ -188,7 +200,8 @@ try {
   if (cmd === "auth") await cmdAuth(auth);
   else if (cmd === "clients") await cmdClients(auth);
   else if (cmd === "test") await cmdTest(auth, arg, flags);
-  else { console.error("Commands: auth | clients | test <email.html> [--clients a,b] [--image-blocking] [--sandbox]"); process.exit(1); }
+  else if (cmd === "fetch") await cmdFetch(auth, arg, positional[2], flags);
+  else { console.error("Commands: auth | clients | fetch <test-id> <email.html> | test <email.html> [--clients a,b] [--image-blocking] [--sandbox]"); process.exit(1); }
 } catch (e) {
   console.error(e.message);
   process.exit(1);

@@ -1,0 +1,13 @@
+{
+  "campaign_key": "TTH-26-068-payment-plans-december",
+  "campaign_name": "TTH-26-068-Payment-Plans-December",
+  "test_name": "Payment Plans December - TTH",
+  "subject": "🌟 Unlimited Summer Visits for $22.50/Month",
+  "preview_text": "Grab a Season Pass Payment Plan Before January 1st",
+  "from_name": "Typhoon Texas Houston",
+  "from_email": "doublet@typhoontexas.com",
+  "to_name": "*|FNAME|* *|LNAME|*",
+  "audience": "TT",
+  "park": "houston",
+  "mailchimp_campaign_id": "3b37d729e2"
+}

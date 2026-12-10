@@ -6,7 +6,7 @@ import { TEST_RECIPIENTS } from "./test-recipients.mjs";
 
 const [campaignDirArg, ...flags] = process.argv.slice(2);
 if (!campaignDirArg) {
-  throw new Error("Usage: node scripts/deploy-mailchimp.mjs <campaign-directory> [--test | --test-approved]");
+  throw new Error("Usage: node scripts/deploy-mailchimp.mjs <campaign-directory> [--test | --test-approved] [--to=email1,email2]");
 }
 
 const sendInternalTest = flags.includes("--test");
@@ -158,7 +158,9 @@ console.log(`Uploaded HTML to draft ${id}`);
 
 if (sendInternalTest || sendApprovedTest) {
   const stage = sendApprovedTest ? "approved" : "internal";
-  const testEmails = TEST_RECIPIENTS[stage];
+  // Optional one-off override: --to=a@x.com,b@y.com replaces the stage list for this run only.
+  const toFlag = flags.find((f) => f.startsWith("--to="));
+  const testEmails = toFlag ? toFlag.slice(5).split(",").map((e) => e.trim()).filter(Boolean) : TEST_RECIPIENTS[stage];
   await mailchimp(`/campaigns/${encodeURIComponent(id)}/actions/test`, "POST", {
     test_emails: testEmails,
     send_type: "html"

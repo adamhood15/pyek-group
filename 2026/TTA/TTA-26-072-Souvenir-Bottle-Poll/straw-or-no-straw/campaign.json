@@ -1,0 +1,13 @@
+{
+  "campaign_key": "tta-26-072-souvenir-bottle-poll",
+  "campaign_name": "TTA-26-072-Souvenir-Bottle-Poll",
+  "test_name": "Souvenir Bottle Poll - TTA",
+  "subject": "💁🙅The Great Souvenir Bottle Debate!",
+  "preview_text": "To Straw or Not To Straw. That is the question.",
+  "from_name": "Typhoon Texas Austin",
+  "from_email": "doublet@typhoontexas.com",
+  "to_name": "*|FNAME|* *|LNAME|*",
+  "audience": "TT",
+  "park": "austin",
+  "mailchimp_campaign_id": "41e263880e"
+}

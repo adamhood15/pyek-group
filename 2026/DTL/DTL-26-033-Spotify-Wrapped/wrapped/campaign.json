@@ -1,0 +1,12 @@
+{
+  "campaign_key": "dtl-26-033-spotify-wrapped",
+  "campaign_name": "DTL-26-033-Spotify-Wrapped",
+  "test_name": "Spotify Wrapped - DTL",
+  "subject": "⏪ Your 2026 Daytona Lagoon Wrapped Is Here!",
+  "preview_text": "Let’s rewind the moments that made Summer 2026 so special.",
+  "from_name": "Daytona Lagoon",
+  "from_email": "lagoonclub@updates.daytonalagoon.com",
+  "to_name": "*|FNAME|* *|LNAME|*",
+  "audience": "DTL",
+  "mailchimp_campaign_id": "a42adc01f6"
+}

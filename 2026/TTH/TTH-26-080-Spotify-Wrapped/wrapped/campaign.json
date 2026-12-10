@@ -1,0 +1,13 @@
+{
+  "campaign_key": "tth-26-080-spotify-wrapped",
+  "campaign_name": "TTH-26-080-Spotify-Wrapped",
+  "test_name": "Spotify Wrapped - TTH",
+  "subject": "⏪ Your 2026 Typhoon Texas Wrapped Is Here!",
+  "preview_text": "Let’s rewind the moments that made Summer 2026 so special.",
+  "from_name": "Typhoon Texas Houston",
+  "from_email": "doublet@typhoontexas.com",
+  "to_name": "*|FNAME|* *|LNAME|*",
+  "audience": "TT",
+  "park": "houston",
+  "mailchimp_campaign_id": "3bcdc1a379"
+}

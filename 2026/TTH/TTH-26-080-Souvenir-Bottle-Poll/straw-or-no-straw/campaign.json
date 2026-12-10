@@ -1,0 +1,13 @@
+{
+  "campaign_key": "tth-26-080-souvenir-bottle-poll",
+  "campaign_name": "TTH-26-080-Souvenir-Bottle-Poll",
+  "test_name": "Souvenir Bottle Poll - TTH",
+  "subject": "💁🙅The Great Souvenir Bottle Debate!",
+  "preview_text": "To Straw or Not To Straw. That is the question.",
+  "from_name": "Typhoon Texas Houston",
+  "from_email": "doublet@typhoontexas.com",
+  "to_name": "*|FNAME|* *|LNAME|*",
+  "audience": "TT",
+  "park": "houston",
+  "mailchimp_campaign_id": "4d45d95c72"
+}

@@ -26,3 +26,5 @@ Tests are named from the filename, e.g. `CBV-26-078-Costume-Contest-Results-Winn
 Output goes to `.eoa-results/<email-name>/` (report.md plus one PNG per client). The exit code is 2 if any client bounced.
 
 Test limit: run at most 3 tests per email before stopping to review. Batch fixes between runs instead of retesting after every tweak.
+
+Run tests one email at a time (or sequentially): several in parallel can trip the API rate limit (429) while downloading results. If that happens the tests still exist; re-download without creating a new test using `node workflow-automations/email-on-acid/eoa.mjs fetch <test-id> <email.html>` (the test ID is in the run output).

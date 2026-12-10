@@ -1,0 +1,12 @@
+{
+  "campaign_key": "cbv-26-078-spotify-wrapped",
+  "campaign_name": "CBV-26-078-Spotify-Wrapped",
+  "test_name": "Spotify Wrapped - CBV",
+  "subject": "⏪ Your 2026 Cowabunga Vegas Wrapped Is Here!",
+  "preview_text": "Let’s rewind the moments that made Summer 2026 so special.",
+  "from_name": "Cowabunga Vegas",
+  "from_email": "donotreply@cowabungavegas.com",
+  "to_name": "*|FNAME|* *|LNAME|*",
+  "audience": "CBV",
+  "mailchimp_campaign_id": "c1c401004d"
+}
